@@ -1,0 +1,41 @@
+name: Agent task
+description: A complete brief for a Claude Code session (owner only).
+title: "[task] "
+labels: ["agent-task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences. What should exist when this is done?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Files to read first, related issues or backlog items, and why this matters.
+  - type: textarea
+    id: scope
+    attributes:
+      label: In scope / out of scope
+      description: What to touch, and what NOT to touch.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Checkable conditions, e.g. CI green, README variables table complete, reviewer APPROVE.
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - Small (under 1 hour)
+        - Medium (one session)
+        - Large (split into smaller issues first)
+    validations:
+      required: true
